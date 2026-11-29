@@ -197,41 +197,6 @@ const h2 = 'font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-5 mb-4
         </div>
       </section>
 
-      <section class="bg-white px-4 py-16 md:py-24">
-        <div class="container mx-auto">
-          <div class="text-center max-w-2xl mx-auto mb-12">
-            <span class={`${eyebrow} bg-crema`}>¿Qué necesitas?</span>
-            <h2 class={h2}>Empieza con lo mínimo</h2>
-            <p class="text-lg m-0 text-negro/70">Elige el equipo que mejor se adapte a tu {data.business}.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {data.hardware.map((hw, i) => (
-              <div class={`relative p-8 rounded-2xl flex flex-col gap-2.5 ${hw.recommended ? 'bg-negro shadow-xl mt-3 md:mt-0' : 'bg-white border border-solid border-crema-border shadow-sm'}`}>
-                {hw.recommended && (
-                  <span class="absolute -top-3.5 left-8 px-3.5 py-1.5 rounded-full bg-amarillo font-display text-xs font-bold uppercase tracking-[1.5px]">Recomendado</span>
-                )}
-                <span class={`w-12 h-12 rounded-xl font-display text-lg font-bold flex items-center justify-center ${hw.recommended ? 'bg-amarillo' : 'bg-crema'}`}>{n(i)}</span>
-                <h3 class={`font-display text-[22px] font-bold mt-1.5 mb-0 ${hw.recommended ? 'text-white' : ''}`}>{hw.title}</h3>
-                <p class={`text-base leading-relaxed m-0 grow ${hw.recommended ? 'text-white/70' : 'text-negro/70'}`}>{hw.desc}</p>
-                <div class={`font-display text-[28px] font-bold ${hw.recommended ? 'text-amarillo' : ''}`}>
-                  {hw.price} <span class={`text-sm font-semibold ${hw.recommended ? 'text-white/60' : 'text-negro/60'}`}>MXN</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section class="bg-crema px-4 py-16 md:py-20">
-        <figure class="max-w-[760px] mx-auto text-center m-0">
-          <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="#F4CF4B" class="mx-auto"><path d="M4 11a5 5 0 0 1 5-5v3a2 2 0 0 0-2 2h2v7H4zM13 11a5 5 0 0 1 5-5v3a2 2 0 0 0-2 2h2v7h-5z" /></svg>
-          <blockquote class="font-display text-2xl md:text-[26px] font-semibold leading-snug mx-0 mt-4 mb-6">"{data.testimonial.quote}"</blockquote>
-          <figcaption class="text-base">
-            <b class="font-display text-lg">{data.testimonial.author}</b><br><span class="text-negro/60">Cliente desde 2025</span>
-          </figcaption>
-        </figure>
-      </section>
-
       <section id="precio" class="bg-white px-4 py-16 md:py-24">
         <div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
@@ -254,7 +219,7 @@ const h2 = 'font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-5 mb-4
                 </span>
                 <div>
                   <h3 class="font-display text-xl font-bold mt-0 mb-1">Otros sistemas: $700–$1,400+/mes</h3>
-                  <p class="text-base leading-relaxed m-0 text-negro/70">Plan base + módulo de cocina + módulo de mesas + facturación. Todo se cobra aparte.</p>
+                  <p class="text-base leading-relaxed m-0 text-negro/70">Plan base + módulo de cocina + módulo de mesas + inventario. Todo se cobra aparte.</p>
                 </div>
               </div>
             </div>
@@ -281,6 +246,41 @@ const h2 = 'font-display text-4xl md:text-5xl font-bold leading-[1.05] mt-5 mb-4
                 <i class="pi pi-whatsapp" aria-hidden="true"></i>Quiero probarlo gratis
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-crema px-4 py-16 md:py-20">
+        <figure class="max-w-[760px] mx-auto text-center m-0">
+          <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="#F4CF4B" class="mx-auto"><path d="M4 11a5 5 0 0 1 5-5v3a2 2 0 0 0-2 2h2v7H4zM13 11a5 5 0 0 1 5-5v3a2 2 0 0 0-2 2h2v7h-5z" /></svg>
+          <blockquote class="font-display text-2xl md:text-[26px] font-semibold leading-snug mx-0 mt-4 mb-6">"{data.testimonial.quote}"</blockquote>
+          <figcaption class="text-base">
+            <b class="font-display text-lg">{data.testimonial.author}</b><br><span class="text-negro/60">Cliente desde 2025</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="bg-white px-4 py-16 md:py-24">
+        <div class="container mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class={`${eyebrow} bg-crema`}>¿Qué necesitas?</span>
+            <h2 class={h2}>Empieza con lo mínimo</h2>
+            <p class="text-lg m-0 text-negro/70">Elige el equipo que mejor se adapte a tu {data.business}.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {data.hardware.map((hw, i) => (
+              <div class={`relative p-8 rounded-2xl flex flex-col gap-2.5 ${hw.recommended ? 'bg-negro shadow-xl mt-3 md:mt-0' : 'bg-white border border-solid border-crema-border shadow-sm'}`}>
+                {hw.recommended && (
+                  <span class="absolute -top-3.5 left-8 px-3.5 py-1.5 rounded-full bg-amarillo font-display text-xs font-bold uppercase tracking-[1.5px]">Recomendado</span>
+                )}
+                <span class={`w-12 h-12 rounded-xl font-display text-lg font-bold flex items-center justify-center ${hw.recommended ? 'bg-amarillo' : 'bg-crema'}`}>{n(i)}</span>
+                <h3 class={`font-display text-[22px] font-bold mt-1.5 mb-0 ${hw.recommended ? 'text-white' : ''}`}>{hw.title}</h3>
+                <p class={`text-base leading-relaxed m-0 grow ${hw.recommended ? 'text-white/70' : 'text-negro/70'}`}>{hw.desc}</p>
+                <div class={`font-display text-[28px] font-bold ${hw.recommended ? 'text-amarillo' : ''}`}>
+                  {hw.price} <span class={`text-sm font-semibold ${hw.recommended ? 'text-white/60' : 'text-negro/60'}`}>MXN</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
