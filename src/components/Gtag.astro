@@ -15,20 +15,31 @@ const GA_ID = 'G-Z45ZH9D7YX'
 const WA_SEND_TO = ''
 ---
 <script is:inline define:vars={{ ID, GA_ID, WA_NUMBER, WA_SEND_TO }}>
-  window.dataLayer = window.dataLayer || []
-  function gtag() { dataLayer.push(arguments) }
-  gtag('js', new Date())
-  gtag('config', ID)
-  gtag('config', GA_ID)
-  addEventListener('load', () => {
-    const s = document.createElement('script')
-    s.async = true
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`
-    document.head.append(s)
-  })
-  if (WA_SEND_TO) {
-    document.addEventListener('click', (e) => {
-      if (e.target.closest?.(`a[href^="https://wa.me/${WA_NUMBER}"]`)) gtag('event', 'conversion', { send_to: WA_SEND_TO })
+  // Only on the live site: localhost, 127.0.0.1, previews and local production
+  // builds would send fake visits and conversions to the real properties.
+  if (/^(www\.)?tapy\.mx$/.test(location.hostname)) {
+    window.dataLayer = window.dataLayer || []
+    function gtag() { dataLayer.push(arguments) }
+    gtag('js', new Date())
+    gtag('config', ID)
+    gtag('config', GA_ID)
+    // Customers signed in at app.tapy.mx carry tapy_cliente=1 (shared .tapy.mx
+    // cookie). The Google tag drops traffic_type and user_properties given in
+    // config/set; on an event they are sent, and GA4 keeps the user property
+    // on that user from then on, so reports can leave customers out.
+    if (document.cookie.includes('tapy_cliente=1')) {
+      gtag('event', 'visita_cliente', { send_to: GA_ID, user_properties: { tipo_usuario: 'cliente' } })
+    }
+    addEventListener('load', () => {
+      const s = document.createElement('script')
+      s.async = true
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`
+      document.head.append(s)
     })
+    if (WA_SEND_TO) {
+      document.addEventListener('click', (e) => {
+        if (e.target.closest?.(`a[href^="https://wa.me/${WA_NUMBER}"]`)) gtag('event', 'conversion', { send_to: WA_SEND_TO })
+      })
+    }
   }
 </script>
