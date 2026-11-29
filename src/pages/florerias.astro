@@ -58,7 +58,7 @@ const included = ['Punto de venta completo', 'Usuarios ilimitados', 'Impresión 
 const n = (i: number) => String(i + 1).padStart(2, '0')
 ---
 <Base
-  title="tapy. · Punto de venta para florerías en México"
+  title="Punto de venta para florerías en México · tapy."
   description="Punto de venta para florerías: cobra, lleva tu agenda de pedidos con anticipos, controla tu inventario de flores e imprime tickets. Funciona sin internet."
   ogImage={ogImage}
   gtag
@@ -151,7 +151,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0')
                 <source src={VIDEO_URL} type="video/mp4" />
               </video>
               {/* Poster as a real <img> so it gets a srcset; <video poster> only takes one size. */}
-              <Image id="agenda-poster" class="poster" src={videoPoster} alt="" widths={[330, 660]} sizes="316px" loading="lazy" hidden />
+              <Image id="agenda-poster" class="poster" src={videoPoster} alt="Agenda de pedidos de tapy. en una tablet de florería" widths={[330, 660]} sizes="316px" loading="lazy" hidden />
               <button type="button" id="agenda-play" class="play" aria-label="Reproducir video de la agenda de pedidos (50 segundos)" hidden>
                 <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#B4436C"><path d="M8 5.5v13l11-6.5z" /></svg>
               </button>
