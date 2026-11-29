@@ -51,8 +51,8 @@ const problems = [
 ]
 const hardware = [
   { title: 'Setup Básico', desc: 'Tablet + impresora USB. Lo esencial para empezar a cobrar con estilo.', price: '~$5,500' },
-  { title: 'Setup Recomendado', desc: 'Tablet Samsung + impresora Ethernet. Impresión inmediata por cable, cero fallas.', price: '~$6,500', recommended: true },
-  { title: 'Setup Móvil', desc: 'Tablet + impresora Bluetooth. Para puestos en mercados, ferias o eventos.', price: '~$7,000' },
+  { title: 'Setup Recomendado', desc: 'Tablet Samsung + impresora de red, USB o Bluetooth. Impresión inmediata, cero fallas.', price: '~$6,500', recommended: true },
+  { title: 'Trae tu propio equipo', desc: 'Usa la tablet o computadora que ya tienes. Te ayudamos a configurarla.', price: '$0' },
 ]
 const included = ['Punto de venta completo', 'Usuarios ilimitados', 'Impresión de tickets', 'Reportes de ventas', 'Control de inventario', 'Funciona sin internet', 'Soporte por WhatsApp', 'Actualizaciones gratis', 'Capacitación incluida']
 const n = (i: number) => String(i + 1).padStart(2, '0')
@@ -95,10 +95,10 @@ const n = (i: number) => String(i + 1).padStart(2, '0')
 
         <div class="wrap grid2 hero-grid">
           <div>
-            <span class="pill">
-              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#E8A3B3"><ellipse cx="12" cy="6" rx="3.5" ry="5" /><ellipse cx="12" cy="18" rx="3.5" ry="5" /><ellipse cx="6" cy="12" rx="5" ry="3.5" /><ellipse cx="18" cy="12" rx="5" ry="3.5" /><circle cx="12" cy="12" r="3" fill="#B4436C" /></svg>Hecho para florerías
-            </span>
-            <h1 class="h1">Tú pones las <em>flores</em>,<br>nosotros el <span class="nowrap"><span class="scribble">orden<svg aria-hidden="true" viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M2 10C50 2 120 2 198 8" fill="none" stroke="#E8A3B3" stroke-width="5" stroke-linecap="round" /></svg></span>.</span></h1>
+            <h1 class="pill">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#E8A3B3"><ellipse cx="12" cy="6" rx="3.5" ry="5" /><ellipse cx="12" cy="18" rx="3.5" ry="5" /><ellipse cx="6" cy="12" rx="5" ry="3.5" /><ellipse cx="18" cy="12" rx="5" ry="3.5" /><circle cx="12" cy="12" r="3" fill="#B4436C" /></svg>Punto de venta para florerías
+            </h1>
+            <h2 class="h1">Tú pones las <em>flores</em>,<br>nosotros el <span class="nowrap"><span class="scribble">orden<svg aria-hidden="true" viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M2 10C50 2 120 2 198 8" fill="none" stroke="#E8A3B3" stroke-width="5" stroke-linecap="round" /></svg></span>.</span></h2>
             <p class="lead">El punto de venta hecho para florerías. Cobra en segundos, controla tu inventario de flores y arreglos, e imprime tickets al instante. Todo desde una tablet.</p>
             <div class="row wrap-row g-12">
               <a href={WA_URL} target="_blank" rel="noopener" class="btn btn-rosa"><i class="pi pi-whatsapp" aria-hidden="true"></i>Pedir información</a>
@@ -202,27 +202,6 @@ const n = (i: number) => String(i + 1).padStart(2, '0')
         </div>
       </section>
 
-      <section class="sec bg-rosa-claro">
-        <div class="wrap-sm">
-          <div class="center head">
-            <p class="eyebrow">¿Qué necesitas?</p>
-            <h2 class="h2">Empieza con <em>lo mínimo</em></h2>
-            <p class="sub m0">Elige el equipo que mejor se adapte a tu florería.</p>
-          </div>
-          <div class="cards3 hw">
-            {hardware.map((h, i) => (
-              <div class={`card-hw ${h.recommended ? 'card-hw-rec' : ''}`}>
-                <span class={`num num-lg ${h.recommended ? 'num-rosa' : ''}`}>{n(i)}</span>
-                {h.recommended && <span class="badge">Recomendado</span>}
-                <h3 class={`h3 h3-lg ${h.recommended ? 'white' : ''}`}>{h.title}</h3>
-                <p class={`muted grow ${h.recommended ? 'white-75' : ''}`}>{h.desc}</p>
-                <div class={`serif hw-price ${h.recommended ? 'rosa-claro' : ''}`}>{h.price} <span>MXN</span></div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section class="sec-sm bg-crema-rosa">
         <figure class="quote">
           <svg aria-hidden="true" width="72" height="96" viewBox="0 0 120 160" fill="none" stroke="#B4436C" stroke-width="1.5" stroke-linecap="round" class="quote-flower"><path d="M60 160C60 120 58 90 60 58" /><path d="M60 122C42 114 31 100 28 82C46 87 57 100 60 122Z" fill="#E3EADF" stroke="#5E7A5A" /><path d="M60 102C78 94 89 80 92 64C75 70 64 82 60 102Z" fill="#E3EADF" stroke="#5E7A5A" />{[0, 72, 144, 216, 288].map(r => <ellipse cx="60" cy="26" rx="10" ry="18" fill="#F9E1E3" transform={`rotate(${r} 60 40)`} />)}<circle cx="60" cy="40" r="7" fill="#F4CF4B" stroke="#B4436C" /></svg>
@@ -244,7 +223,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0')
               </div>
               <div class="cmp cmp-no">
                 <span class="cmp-ico"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B4F5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></span>
-                <div><h3 class="h3">Otros sistemas: $700–$1,400+/mes</h3><p class="muted">Plan base + módulo de pedidos + facturación. Todo se cobra aparte.</p></div>
+                <div><h3 class="h3">Otros sistemas: $700–$1,400+/mes</h3><p class="muted">Plan base + módulo de pedidos + inventario. Todo se cobra aparte.</p></div>
               </div>
             </div>
           </div>
@@ -257,6 +236,27 @@ const n = (i: number) => String(i + 1).padStart(2, '0')
               {included.map(item => <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#E8A3B3"><ellipse cx="12" cy="6" rx="3.5" ry="5" /><ellipse cx="12" cy="18" rx="3.5" ry="5" /><ellipse cx="6" cy="12" rx="5" ry="3.5" /><ellipse cx="18" cy="12" rx="5" ry="3.5" /></svg>{item}</li>)}
             </ul>
             <a href={WA_TRIAL_URL} target="_blank" rel="noopener" class="btn btn-rosa-claro full"><i class="pi pi-whatsapp" aria-hidden="true"></i>Quiero probarlo gratis</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec bg-rosa-claro">
+        <div class="wrap-sm">
+          <div class="center head">
+            <p class="eyebrow">¿Qué necesitas?</p>
+            <h2 class="h2">Empieza con <em>lo mínimo</em></h2>
+            <p class="sub m0">Elige el equipo que mejor se adapte a tu florería.</p>
+          </div>
+          <div class="cards3 hw">
+            {hardware.map((h, i) => (
+              <div class={`card-hw ${h.recommended ? 'card-hw-rec' : ''}`}>
+                <span class={`num num-lg ${h.recommended ? 'num-rosa' : ''}`}>{n(i)}</span>
+                {h.recommended && <span class="badge">Recomendado</span>}
+                <h3 class={`h3 h3-lg ${h.recommended ? 'white' : ''}`}>{h.title}</h3>
+                <p class={`muted grow ${h.recommended ? 'white-75' : ''}`}>{h.desc}</p>
+                <div class={`serif hw-price ${h.recommended ? 'rosa-claro' : ''}`}>{h.price} <span>MXN</span></div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -390,6 +390,8 @@ const n = (i: number) => String(i + 1).padStart(2, '0')
   @media (min-width: 768px) { .hero { padding: 64px 16px 88px; } }
   .hero-grid { position: relative; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); }
   .blob { position: absolute; border-radius: 58% 42% 55% 45% / 48% 60% 40% 52%; }
+  /* The small pill is the h1 (what we sell, for search); the big slogan is an h2. */
+  .flor h1.pill { margin: 0; font-family: Blinker, sans-serif; font-weight: 700; line-height: normal; }
   .pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid #F3D5DA; font-family: Blinker, sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #B4436C; }
   .nowrap { white-space: nowrap; }
   .scribble { position: relative; display: inline-block; }
