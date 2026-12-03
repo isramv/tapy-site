@@ -30,12 +30,20 @@ const WA_SEND_TO = ''
     if (document.cookie.includes('tapy_cliente=1')) {
       gtag('event', 'visita_cliente', { send_to: GA_ID, user_properties: { tipo_usuario: 'cliente' } })
     }
-    addEventListener('load', () => {
+    // gtag.js is ~140 KB of script that blocks a phone's main thread for ~300 ms,
+    // so it waits for the first interaction, or 3 s after load at the latest.
+    // Calls made before then queue in dataLayer and are sent when it arrives.
+    let loaded = false
+    const loadGtag = () => {
+      if (loaded) return
+      loaded = true
       const s = document.createElement('script')
       s.async = true
       s.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`
       document.head.append(s)
-    })
+    }
+    for (const type of ['pointerdown', 'keydown', 'scroll']) addEventListener(type, loadGtag, { once: true, passive: true })
+    addEventListener('load', () => setTimeout(loadGtag, 3000))
     if (WA_SEND_TO) {
       document.addEventListener('click', (e) => {
         if (e.target.closest?.(`a[href^="https://wa.me/${WA_NUMBER}"]`)) gtag('event', 'conversion', { send_to: WA_SEND_TO })
