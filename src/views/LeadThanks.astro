@@ -1,0 +1,83 @@
+---
+// Where ContactForm.astro lands after a lead is sent: /thank-you/<landing>.
+// The URL keeps "thank-you" so the Google Ads URL conversion still counts it.
+import Base from '../layouts/Base.astro'
+import { waUrl } from '../lib/whatsapp'
+
+interface Props {
+  theme: 'flor' | 'home'
+  /** Landing path without the slash, e.g. 'florerias'; also the GA4 lead_source. */
+  slug: string
+  /** e.g. 'florería', for "tu florería". */
+  giro: string
+}
+
+const { theme, slug, giro } = Astro.props
+const whatsappUrl = waUrl(`Hola, acabo de dejar mis datos en la página de ${slug}`)
+---
+<Base
+  title="¡Gracias! · tapy."
+  description="Recibimos tus datos. Te contactamos en menos de 24 horas."
+  noindex
+  gtag
+>
+  <main class={`lt lt-${theme}`} data-slug={slug}>
+    <div class="lt-card">
+      <a href={`/${slug}`}><img width="204" height="80" src="/logo/tapy-horizontal-color-80.webp" alt="tapy." class="lt-logo" /></a>
+      <div class="lt-ico" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10" /></svg>
+      </div>
+      <h1 class="lt-title">¡Gracias! Ya tenemos tus datos</h1>
+      <p class="lt-text">Te llamamos o te escribimos en menos de 24 horas para platicar de {`tu ${giro}`}. Sin compromiso.</p>
+      <p class="lt-text lt-muted">¿Lo quieres antes? Escríbenos por WhatsApp.</p>
+      <a href={whatsappUrl} target="_blank" rel="noopener" class="lt-btn">
+        <i class="pi pi-whatsapp" aria-hidden="true"></i>Escribir por WhatsApp
+      </a>
+      <a href={`/${slug}`} class="lt-back">← Volver a la página</a>
+    </div>
+  </main>
+</Base>
+
+<script>
+  // GA4 lead event. Gtag.astro's gtag() is local to its define:vars wrapper, so
+  // window.gtag doesn't exist; pushing `arguments` to its global dataLayer is
+  // exactly what gtag() does. dataLayer only exists on tapy.mx.
+  const w = window as unknown as { dataLayer?: unknown[] }
+  if (w.dataLayer) {
+    const gtag = function (..._: unknown[]) { w.dataLayer!.push(arguments) }
+    gtag('event', 'generate_lead', { lead_source: document.querySelector<HTMLElement>('.lt')!.dataset.slug })
+  }
+</script>
+
+<style>
+  .lt { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 16px; font-family: Beiruti, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  .lt, .lt * { box-sizing: border-box; }
+  .lt-card { width: 100%; max-width: 520px; background: #fff; padding: 40px 28px; text-align: center; }
+  @media (min-width: 640px) { .lt-card { padding: 48px 44px; } }
+  .lt-logo { display: block; height: 36px; width: auto; margin: 0 auto 32px; }
+  .lt-ico { display: flex; width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 50%; align-items: center; justify-content: center; }
+  .lt-title { font-size: clamp(30px, 6vw, 38px); line-height: 1.1; margin: 0 0 14px; }
+  .lt-text { font-size: 18px; line-height: 1.5; margin: 0 0 10px; }
+  .lt-muted { opacity: .75; margin-bottom: 24px; }
+  .lt-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; border-radius: 999px; font-family: Blinker, sans-serif; font-size: 17px; font-weight: 700; text-decoration: none; }
+  .lt-back { display: inline-block; margin-top: 20px; font-family: Blinker, sans-serif; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; color: inherit; }
+  .lt :focus-visible { outline: 3px solid; outline-offset: 3px; }
+
+  /* flor: florerías palette (vino #3D1F2B, rosa #B4436C, crema #FFF7F5), DM Serif title. */
+  .lt-flor { background: #FFF7F5; color: #3D1F2B; }
+  .lt-flor .lt-card { border-radius: 24px; border: 1px solid #F3D5DA; }
+  .lt-flor .lt-title { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; }
+  .lt-flor .lt-ico { background: #F9E1E3; color: #B4436C; }
+  .lt-flor .lt-btn { background: #B4436C; color: #fff; }
+  .lt-flor .lt-btn:hover { background: #9E3A5E; color: #fff; }
+  .lt-flor .lt-back { text-decoration-color: #E8A3B3; }
+
+  /* home: negro / amarillo, Blinker title. */
+  .lt-home { background: #111; color: #111; }
+  .lt-home .lt-card { border-radius: 16px; }
+  .lt-home .lt-title { font-family: Blinker, sans-serif; font-weight: 700; }
+  .lt-home .lt-ico { background: #F4CF4B; color: #111; }
+  .lt-home .lt-btn { background: #F4CF4B; color: #111; }
+  .lt-home .lt-btn:hover { background: #E6BB10; color: #111; }
+  .lt-home .lt-back { text-decoration-color: #F4CF4B; }
+</style>

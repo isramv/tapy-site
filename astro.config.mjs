@@ -31,7 +31,7 @@ export default defineConfig({
       i18n: { defaultLocale: 'es', locales: { es: 'es-MX', en: 'en-US' } },
       // noindex pages stay out: /links (business-card QR) and /thank-you (the
       // form's Ads conversion page; a search visit there would count as one).
-      filter: page => !/\/(links|thank-you)$/.test(page),
+      filter: page => !/\/(links|thank-you)(\/|$)/.test(page),
     }),
   ],
 })

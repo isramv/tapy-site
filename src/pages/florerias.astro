@@ -7,6 +7,7 @@ import dmSerif from '@fontsource/dm-serif-display/files/dm-serif-display-latin-4
 import dmSerifItalic from '@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2?url'
 import { Image, getImage } from 'astro:assets'
 import Base from '../layouts/Base.astro'
+import ContactForm from '../components/ContactForm.astro'
 import { waUrl } from '../lib/whatsapp'
 import heroPhoto from '../assets/floreria-arlop-fiori.webp'
 import posPhoto from '../assets/floreria-pos.jpg'
@@ -120,6 +121,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0')
               <a href={WA_URL} target="_blank" rel="noopener" class="btn btn-rosa"><i class="pi pi-whatsapp" aria-hidden="true"></i>Pedir información</a>
               <a href="#precio" class="btn btn-outline">Ver qué incluye</a>
             </div>
+            <a href="#contacto" class="form-link">¿Prefieres un formulario? Déjanos tus datos ↓</a>
             <div class="trust">
               {trust.map(t => <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10" /></svg>{t}</span>)}
             </div>
@@ -299,7 +301,7 @@ const n = (i: number) => String(i + 1).padStart(2, '0')
         </div>
       </section>
 
-      <section class="sec bg-rosa">
+      <section id="contacto" class="sec bg-rosa">
         <div aria-hidden="true" class="fx-morph blob" style="width:380px;height:380px;right:-120px;top:-140px;background:#C5587F"></div>
         <div aria-hidden="true" class="blob" style="width:260px;height:260px;left:-90px;bottom:-110px;border-radius:50%;background:#9E3A5E"></div>
         <div aria-hidden="true" class="fx-petal" style="left:18%;background:#F9E1E3;animation-duration:20s"></div>
@@ -309,21 +311,24 @@ const n = (i: number) => String(i + 1).padStart(2, '0')
         <div class="wrap-sm rel">
           <div class="center head">
             <h2 class="h2 h2-lg white">¿Todo listo para modernizar <em style="color:#FFE4EA">tu florería?</em></h2>
-            <p class="sub white m0">Escríbenos por WhatsApp y te ayudamos a empezar. Sin compromiso.</p>
+            <p class="sub white m0">Escríbenos por WhatsApp, llámanos o déjanos tus datos. Sin compromiso.</p>
           </div>
-          <div class="cards2 cta">
-            <div class="cta-card bg-white">
-              <div class="cta-ico" style="background:#F9E1E3"><i class="pi pi-whatsapp" style="color:#B4436C" aria-hidden="true"></i></div>
-              <h3 class="h3 h3-lg">Escríbenos por WhatsApp</h3>
-              <p class="muted mb-18">Te contestamos el mismo día</p>
-              <a href={WA_URL} target="_blank" rel="noopener" class="btn btn-rosa btn-sm">Escribir por WhatsApp</a>
+          <div class="contact-grid">
+            <div class="col g-24">
+              <div class="cta-card bg-white">
+                <div class="cta-ico" style="background:#F9E1E3"><i class="pi pi-whatsapp" style="color:#B4436C" aria-hidden="true"></i></div>
+                <h3 class="h3 h3-lg">Escríbenos por WhatsApp</h3>
+                <p class="muted mb-18">Te contestamos el mismo día</p>
+                <a href={WA_URL} target="_blank" rel="noopener" class="btn btn-rosa btn-sm">Escribir por WhatsApp</a>
+              </div>
+              <div class="cta-card bg-vino">
+                <div class="cta-ico" style="background:#E8A3B3"><i class="pi pi-phone" style="color:#3D1F2B" aria-hidden="true"></i></div>
+                <h3 class="h3 h3-lg white">O llámanos</h3>
+                <p class="muted white-75 mb-18">Si prefieres hablar con alguien</p>
+                <a href="tel:+523319878090" class="serif phone-link">33 1987 8090</a>
+              </div>
             </div>
-            <div class="cta-card bg-vino">
-              <div class="cta-ico" style="background:#E8A3B3"><i class="pi pi-phone" style="color:#3D1F2B" aria-hidden="true"></i></div>
-              <h3 class="h3 h3-lg white">O llámanos</h3>
-              <p class="muted white-75 mb-18">Si prefieres hablar con alguien</p>
-              <a href="tel:+523319878090" class="serif phone-link">33 1987 8090</a>
-            </div>
+            <ContactForm business="Florería" theme="flor" placeholder="Ej. tengo 2 sucursales y quiero llevar los pedidos de San Valentín" />
           </div>
         </div>
       </section>
@@ -521,7 +526,8 @@ const n = (i: number) => String(i + 1).padStart(2, '0')
   .plan-list { list-style: none; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 20px; color: #fff; font-size: 16px; text-align: left; }
   .plan-list li { display: flex; align-items: center; gap: 10px; }
 
-  .cta { max-width: 880px; margin: 0 auto; gap: 24px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; max-width: 1080px; margin: 0 auto; align-items: start; }
+  .form-link { display: inline-block; margin-top: 20px; font-family: Blinker, sans-serif; font-size: 16px; font-weight: 700; text-decoration: underline !important; text-decoration-color: #E8A3B3 !important; text-decoration-thickness: 2px !important; text-underline-offset: 4px; }
   .cta-card { border-radius: 24px; padding: 32px; text-align: center; }
   .cta-ico { display: flex; width: 56px; height: 56px; border-radius: 50%; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 22px; }
   .flor .phone-link { font-size: 24px; color: #F9E1E3; }

@@ -1,0 +1,226 @@
+---
+// Lead form for the business landings. Posts to app.tapy.mx /api/contact
+// (Turnstile, Supabase row, Resend email); phone or email is enough.
+// Google Ads counts /thank-you* visits as conversions, so success ends at
+// /thank-you/<landing> (add that page when the form goes on a new landing).
+interface Props {
+  business: string
+  theme: 'flor' | 'home'
+  placeholder: string
+}
+
+const { business, theme, placeholder } = Astro.props
+const apiUrl = import.meta.env.PUBLIC_APP_URL ?? 'https://app.tapy.mx'
+// Cloudflare's always-pass test key outside production builds (same as ContactUs.astro).
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA'
+const businesses = ['Florería', 'Heladería o paletería', 'Cafetería', 'Restaurante', 'Otro']
+---
+<form
+  id="formulario"
+  class={`cf cf-${theme}`}
+  aria-labelledby="form-title"
+  novalidate
+  data-api={`${apiUrl}/api/contact`}
+  data-source={Astro.url.pathname}
+>
+  <h3 id="form-title" class="cf-title">¿Prefieres que te contactemos?</h3>
+  <p class="cf-lead">Déjanos tus datos y te llamamos o te escribimos. Te respondemos en menos de 24 horas.</p>
+
+  <div class="cf-field">
+    <label for="cf-name">Nombre</label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" maxlength="255" aria-describedby="name-error" />
+    <div class="cf-error" id="name-error" aria-live="polite"></div>
+  </div>
+
+  <div class="cf-pair">
+    <div class="cf-field">
+      <label for="cf-phone">Teléfono</label>
+      <input id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="33 1234 5678" maxlength="20" aria-describedby="contact-help phone-error contact-error" />
+      <div class="cf-error" id="phone-error" aria-live="polite"></div>
+    </div>
+    <div class="cf-field">
+      <label for="cf-email">Correo</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" maxlength="255" aria-describedby="contact-help email-error contact-error" />
+      <div class="cf-error" id="email-error" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="cf-help" id="contact-help">Con teléfono o correo es suficiente.</p>
+  <div class="cf-error cf-pair-error" id="contact-error" aria-live="polite"></div>
+
+  <div class="cf-field">
+    <label for="cf-business">Tipo de negocio</label>
+    <select id="cf-business" name="business">
+      {businesses.map(b => <option value={b} selected={b === business}>{b}</option>)}
+    </select>
+  </div>
+
+  <div class="cf-field">
+    <label for="cf-message">Mensaje (opcional)</label>
+    <textarea id="cf-message" name="message" rows="3" maxlength="5000" placeholder={placeholder}></textarea>
+  </div>
+
+  <div class="cf-turnstile" data-sitekey={siteKey} data-language="es"></div>
+
+  <div class="cf-form-error" role="alert" hidden></div>
+
+  <button type="submit" class="cf-submit">Enviar mis datos</button>
+  <p class="cf-privacy">Al enviar aceptas nuestro <a href="/privacidad">Aviso de privacidad</a></p>
+</form>
+
+<!-- Turnstile renders .cf-turnstile when its script runs; fetched after load
+     so it stays off the page's critical path (same as ContactUs.astro). -->
+<script is:inline>
+  addEventListener('load', () => {
+    const s = document.createElement('script')
+    s.async = true
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
+    document.head.append(s)
+  })
+</script>
+
+<script>
+  const UTM_KEYS = ['source', 'medium', 'campaign', 'term', 'content'] as const
+  const FAILED = 'No pudimos enviar tus datos. Intenta de nuevo o escríbenos por WhatsApp.'
+  const CONTACT_REQUIRED = 'Déjanos un teléfono o un correo.'
+
+  // UTMs from this visit's URL, else the ones kept from an earlier page this session.
+  function readUtm(): Record<string, string> {
+    const params = new URLSearchParams(location.search)
+    const fromUrl = Object.fromEntries(UTM_KEYS.flatMap(k => params.get(`utm_${k}`)?.trim() ? [[k, params.get(`utm_${k}`)!.trim().slice(0, 150)]] : []))
+    try {
+      if (Object.keys(fromUrl).length) sessionStorage.setItem('tapy_utm', JSON.stringify(fromUrl))
+      else return JSON.parse(sessionStorage.getItem('tapy_utm') ?? '{}')
+    }
+    catch {}
+    return fromUrl
+  }
+
+  const utm = readUtm()
+  const form = document.getElementById('formulario') as HTMLFormElement
+  const submit = form.querySelector<HTMLButtonElement>('.cf-submit')!
+  const formError = form.querySelector<HTMLElement>('.cf-form-error')!
+  const label = submit.textContent
+  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement
+
+  function setError(id: string, text: string, inputs: string[] = [id]): boolean {
+    document.getElementById(`${id}-error`)!.textContent = text
+    // An empty aria-invalid reads as false; it has to be "true".
+    for (const name of inputs) text ? field(name).setAttribute('aria-invalid', 'true') : field(name).removeAttribute('aria-invalid')
+    return !text
+  }
+
+  function showFormError(text: string): void {
+    formError.textContent = text
+    formError.hidden = !text
+  }
+
+  function validate(v: Record<string, string>): boolean {
+    const ok = [
+      setError('name', v.name ? '' : 'Escribe tu nombre.'),
+      // Same rule as the server, so a typo gets a Spanish message instead of "Validation failed".
+      setError('phone', !v.phone || /^[\d\s+\-()]{8,20}$/.test(v.phone) ? '' : 'Revisa el teléfono.'),
+      setError('email', !v.email || field('email').validity.valid ? '' : 'Revisa el formato del correo.'),
+      // Last: when both are empty it marks both inputs, after the checks above cleared them.
+      setError('contact', v.phone || v.email ? '' : CONTACT_REQUIRED, v.phone || v.email ? [] : ['phone', 'email']),
+    ].every(Boolean)
+    if (!ok) form.querySelector<HTMLElement>('[aria-invalid]')?.focus()
+    return ok
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault()
+    showFormError('')
+    const data = new FormData(form)
+    const v = Object.fromEntries(['name', 'phone', 'email', 'business', 'message'].map(k => [k, String(data.get(k) ?? '').trim()]))
+    if (!validate(v)) return
+
+    const turnstileToken = String(data.get('cf-turnstile-response') ?? '')
+    if (!turnstileToken) {
+      showFormError('Completa la verificación.')
+      return
+    }
+
+    const source = form.dataset.source!
+    submit.disabled = true
+    submit.textContent = 'Enviando…'
+    try {
+      const res = await fetch(form.dataset.api!, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        // Empty fields are left out.
+        body: JSON.stringify({
+          ...Object.fromEntries(Object.entries(v).filter(([, x]) => x)),
+          source,
+          ...(Object.keys(utm).length && { utm }),
+          turnstileToken,
+        }),
+      })
+      const body = await res.json().catch(() => ({}))
+      if (res.ok && body.success) {
+        // One page per landing: src/pages/thank-you/<landing>.astro.
+        location.href = `/thank-you${source}`
+        return
+      }
+      showFormError(body.statusMessage || FAILED)
+    }
+    catch {
+      showFormError(FAILED)
+    }
+    // A Turnstile token is single-use; get a fresh one before a retry.
+    ;(window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset()
+    submit.disabled = false
+    submit.textContent = label
+  })
+</script>
+
+<style>
+  /* Themes: flor (florerías, rosa/ciruela, DM Serif titles) and home (negro/amarillo, Blinker). */
+  .cf { background: #fff; padding: 28px 24px; text-align: left; color: #111; font-family: Beiruti, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  @media (min-width: 640px) { .cf { padding: 36px 32px; } }
+  .cf, .cf * { box-sizing: border-box; }
+  .cf-title { font-size: 26px; line-height: 1.15; margin: 0 0 8px; }
+  .cf-lead { font-size: 17px; line-height: 1.45; margin: 0 0 24px; opacity: .8; }
+
+  .cf-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .cf label { font-family: Blinker, sans-serif; font-size: 15px; font-weight: 700; }
+  .cf input, .cf select, .cf textarea {
+    width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid; border-radius: 12px;
+    background: #fff; color: inherit; font: inherit; font-size: 17px; line-height: 1.4;
+  }
+  .cf textarea { resize: vertical; }
+  .cf ::placeholder { color: #9b9b9b; }
+  .cf :is(input, select, textarea, button, a):focus-visible { outline: 3px solid; outline-offset: 2px; }
+  .cf [aria-invalid] { border-color: #C0262D !important; }
+
+  .cf-pair { display: grid; gap: 16px; }
+  @media (min-width: 440px) { .cf-pair { grid-template-columns: 1fr 1fr; } }
+  .cf-pair .cf-field { margin-bottom: 0; }
+  .cf-help { font-size: 15px; margin: 6px 0 16px; opacity: .7; }
+  .cf-pair-error:not(:empty) { margin: -10px 0 16px; }
+  .cf-error { color: #C0262D; font-size: 15px; }
+  .cf-error:empty { display: none; }
+  .cf-form-error { margin-bottom: 16px; padding: 12px 16px; border-radius: 12px; background: #FDECEC; color: #9F1D23; font-size: 16px; }
+
+  .cf-turnstile { min-height: 65px; margin-bottom: 16px; }
+  .cf-submit {
+    display: flex; width: 100%; min-height: 52px; align-items: center; justify-content: center; border: 0; border-radius: 999px;
+    font-family: Blinker, sans-serif; font-size: 17px; font-weight: 700; cursor: pointer;
+  }
+  .cf-submit:disabled { opacity: .65; cursor: wait; }
+  .cf-privacy { margin: 14px 0 0; font-size: 14px; text-align: center; opacity: .8; }
+  .cf-privacy a { font-weight: 700; text-decoration: underline; color: inherit; }
+
+  .cf-flor { border-radius: 24px; color: #3D1F2B; }
+  .cf-flor .cf-title { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; }
+  .cf-flor :is(input, select, textarea) { border-color: #F3D5DA; }
+  .cf-flor :focus-visible { outline-color: #B4436C; }
+  .cf-flor .cf-submit { background: #B4436C; color: #fff; }
+  .cf-flor .cf-submit:hover { background: #9E3A5E; }
+
+  .cf-home { border-radius: 16px; }
+  .cf-home .cf-title { font-family: Blinker, sans-serif; font-weight: 700; }
+  .cf-home :is(input, select, textarea) { border-color: #DFD9C7; } /* crema-border */
+  .cf-home :focus-visible { outline-color: #111; }
+  .cf-home .cf-submit { background: #F4CF4B; color: #111; } /* amarillo */
+  .cf-home .cf-submit:hover { background: #E6BB10; }
+</style>
