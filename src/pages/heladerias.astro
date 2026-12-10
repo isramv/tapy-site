@@ -8,6 +8,7 @@
 import blinker700 from '@fontsource/blinker/files/blinker-latin-700-normal.woff2?url'
 import beiruti400 from '@fontsource/beiruti/files/beiruti-latin-400-normal.woff2?url'
 import Base from '../layouts/Base.astro'
+import ContactForm from '../components/ContactForm.astro'
 import { waUrl } from '../lib/whatsapp'
 
 const WA_URL = waUrl('Hola, quiero info de Tapy para mi heladería')
@@ -131,6 +132,7 @@ const chip = 'px-3.5 py-2.5 rounded-xl border-2 border-solid font-display text-[
               </a>
               <a href="#precio" class="inline-flex items-center rounded-full border-2 border-solid border-white px-[26px] py-3 text-[17px] font-bold text-white hover:text-white">Ver qué incluye</a>
             </div>
+            <a href="#contacto" class="inline-block mt-5 font-display text-base font-bold text-white hover:text-white underline decoration-amarillo decoration-2 underline-offset-4">¿Prefieres un formulario? Déjanos tus datos ↓</a>
             <div class="flex flex-wrap gap-x-6 gap-y-3 mt-8 font-display text-[15px] font-semibold text-white/85">
               {trust.map(t => (
                 <span class="inline-flex items-center gap-2">
@@ -377,7 +379,7 @@ const chip = 'px-3.5 py-2.5 rounded-xl border-2 border-solid font-display text-[
         </div>
       </section>
 
-      <section class="relative bg-negro px-4 py-20 md:py-[104px] overflow-hidden">
+      <section id="contacto" class="relative bg-negro px-4 py-20 md:py-[104px] overflow-hidden">
         <div aria-hidden="true" class="fx-drift glow" style="width:420px;height:420px;right:-140px;top:-160px"></div>
         <div class="relative container mx-auto max-w-[1180px]">
           <div class="text-center max-w-[760px] mx-auto mb-12">
@@ -385,21 +387,24 @@ const chip = 'px-3.5 py-2.5 rounded-xl border-2 border-solid font-display text-[
             <h2 class="font-display text-4xl md:text-[52px] font-bold leading-[1.05] mt-6 mb-4">
               <span class="text-white">¿Listo para modernizar</span><br><span class="text-amarillo">tu heladería?</span>
             </h2>
-            <p class="text-lg text-white/70 m-0">Escríbenos por WhatsApp y te ayudamos a empezar. Sin compromiso.</p>
+            <p class="text-lg text-white/70 m-0">Escríbenos por WhatsApp, llámanos o déjanos tus datos. Sin compromiso.</p>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <div class="rounded-2xl bg-negro-card p-8 text-center">
-              <div class="w-14 h-14 rounded-full bg-amarillo flex items-center justify-center mx-auto mb-4 text-negro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={waIcon} /></svg></div>
-              <h3 class="font-display text-xl font-bold text-white mt-0 mb-2">Escríbenos por WhatsApp</h3>
-              <p class="text-[15px] text-white/60 mt-0 mb-[18px]">Te contestamos el mismo día</p>
-              <a href={WA_URL} target="_blank" rel="noopener" class="inline-flex items-center rounded-full bg-amarillo hover:bg-amarillo-dark hover:text-negro px-[22px] py-3 font-display text-[15px] font-bold text-negro">Escribir por WhatsApp</a>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-[1080px] mx-auto items-start">
+            <div class="flex flex-col gap-6">
+              <div class="rounded-2xl bg-negro-card p-8 text-center">
+                <div class="w-14 h-14 rounded-full bg-amarillo flex items-center justify-center mx-auto mb-4 text-negro"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={waIcon} /></svg></div>
+                <h3 class="font-display text-xl font-bold text-white mt-0 mb-2">Escríbenos por WhatsApp</h3>
+                <p class="text-[15px] text-white/60 mt-0 mb-[18px]">Te contestamos el mismo día</p>
+                <a href={WA_URL} target="_blank" rel="noopener" class="inline-flex items-center rounded-full bg-amarillo hover:bg-amarillo-dark hover:text-negro px-[22px] py-3 font-display text-[15px] font-bold text-negro">Escribir por WhatsApp</a>
+              </div>
+              <div class="rounded-2xl bg-negro-card p-8 text-center">
+                <div class="w-14 h-14 rounded-full bg-amarillo flex items-center justify-center mx-auto mb-4"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg></div>
+                <h3 class="font-display text-xl font-bold text-white mt-0 mb-2">O llámanos</h3>
+                <p class="text-[15px] text-white/60 mt-0 mb-[18px]">Si prefieres hablar con alguien</p>
+                <a href="tel:+523319878090" class="font-display text-2xl font-bold text-amarillo hover:text-amarillo">33 1987 8090</a>
+              </div>
             </div>
-            <div class="rounded-2xl bg-negro-card p-8 text-center">
-              <div class="w-14 h-14 rounded-full bg-amarillo flex items-center justify-center mx-auto mb-4"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg></div>
-              <h3 class="font-display text-xl font-bold text-white mt-0 mb-2">O llámanos</h3>
-              <p class="text-[15px] text-white/60 mt-0 mb-[18px]">Si prefieres hablar con alguien</p>
-              <a href="tel:+523319878090" class="font-display text-2xl font-bold text-amarillo hover:text-amarillo">33 1987 8090</a>
-            </div>
+            <ContactForm business="Heladería o paletería" theme="home" placeholder="Ej. tengo una paletería y quiero cobrar más rápido en temporada" />
           </div>
         </div>
       </section>
