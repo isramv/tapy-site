@@ -14,9 +14,15 @@ const slug = Astro.params.slug ?? ''
 const version = Astro.url.searchParams.get('v')
 const appUrl = import.meta.env.PUBLIC_APP_URL ?? 'https://app.tapy.mx'
 
-const result = isValidSlug(slug)
-  ? await fetchLanding(appUrl, slug, version)
-  : { ok: false as const, status: 404 as const }
+// Landings removed for good answer 410 so Google drops them sooner than a 404.
+// ponytail: hand-kept list; move to the app if it grows past a few slugs.
+const GONE = new Set(['sushi-cool']) // test business, unpublished 2026-12-07
+
+const result = GONE.has(slug)
+  ? { ok: false as const, status: 410 as const }
+  : isValidSlug(slug)
+    ? await fetchLanding(appUrl, slug, version)
+    : { ok: false as const, status: 404 as const }
 
 // The editor's "?v=" previews are never cached. A 404 is cached briefly too:
 // the same answer for "never existed", "unpublished" and "deleted", as in the app.

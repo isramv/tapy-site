@@ -42,10 +42,20 @@ const whatsappUrl = waUrl(`Hola, acabo de dejar mis datos en la página de ${slu
   // GA4 lead event. Gtag.astro's gtag() is local to its define:vars wrapper, so
   // window.gtag doesn't exist; pushing `arguments` to its global dataLayer is
   // exactly what gtag() does. dataLayer only exists on tapy.mx.
+  // Once per lead: a reload of this page must not count it again. The form
+  // clears the key before it redirects here, so a new lead counts again.
   const w = window as unknown as { dataLayer?: unknown[] }
-  if (w.dataLayer) {
+  const source = document.querySelector<HTMLElement>('.lt')!.dataset.slug!
+  const key = `lead_sent_${source}`
+  let sent = false
+  try {
+    sent = !!sessionStorage.getItem(key)
+    sessionStorage.setItem(key, '1')
+  }
+  catch {}
+  if (w.dataLayer && !sent) {
     const gtag = function (..._: unknown[]) { w.dataLayer!.push(arguments) }
-    gtag('event', 'generate_lead', { lead_source: document.querySelector<HTMLElement>('.lt')!.dataset.slug })
+    gtag('event', 'generate_lead', { lead_source: source })
   }
 </script>
 
