@@ -157,6 +157,9 @@ const businesses = ['Florería', 'Heladería o paletería', 'Cafetería', 'Resta
       })
       const body = await res.json().catch(() => ({}))
       if (res.ok && body.success) {
+        // A new lead: let /thank-you/<landing> send generate_lead again (LeadThanks.astro).
+        try { sessionStorage.removeItem(`lead_sent_${source.replace('/', '')}`) }
+        catch {}
         // One page per landing: src/pages/thank-you/<landing>.astro.
         location.href = `/thank-you${source}`
         return
